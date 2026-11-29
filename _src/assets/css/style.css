@@ -230,3 +230,5 @@ p{margin:0 0 1em}
 .founder-name strong{display:block;font-family:"Archivo Black",sans-serif;font-size:20px}
 .founder-name span{color:var(--blue);font-weight:600}
 @media (max-width:960px){.founder{grid-template-columns:1fr;gap:28px}.founder-img{max-width:420px}.founder-txt blockquote{font-size:19px;padding-left:16px}}
+.gallery .wide{grid-column:1/-1;aspect-ratio:21/9;object-position:center 40%}
+@media (max-width:640px){.gallery .wide{aspect-ratio:3/2}}
