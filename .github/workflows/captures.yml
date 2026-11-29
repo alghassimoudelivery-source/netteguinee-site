@@ -1,0 +1,26 @@
+name: Captures du site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_src/captures.trigger']
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node _src/capture.mjs
+      - name: Publier les captures sur la branche captures
+        run: |
+          cd out
+          git init -q -b captures
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Captures $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" captures

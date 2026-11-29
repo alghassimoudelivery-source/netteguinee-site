@@ -5,7 +5,7 @@ import os, sys, shutil, json, html
 
 OUT = sys.argv[1]
 SRC = os.path.dirname(os.path.abspath(__file__))
-SITE_URL = "https://www.netteguinee.com"  # À REMPLACER par le domaine définitif
+SITE_URL = "https://netteguinee.com"
 TEL1, TEL2 = "+224 621 37 89 85", "+224 622 26 55 53"
 TEL1_RAW, TEL2_RAW = "+224621378985", "+224622265553"
 WHATSAPP = "224621378985"
