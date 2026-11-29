@@ -83,6 +83,23 @@ ARTICLES = [
   "Visibilité, ciblage, souplesse : pourquoi l'affichage digital est un atout pour les annonceurs à Conakry."),
 ]
 
+# Partenaires : (nom, site, fichier logo dans images/partenaires/ ou None)
+PARTNERS = [
+    ("ConforDev", "https://confordev.com", "confordev.png"),
+    ("Broadlio", "https://broadlio.com", "broadlio.png"),
+    ("Irigo", "#", None),  # logo et lien à fournir
+]
+
+def partners_block(title="Nos partenaires"):
+    cards = ""
+    for n, u, logo in PARTNERS:
+        pic = f'<img src="images/partenaires/{logo}" alt="Logo {n}" loading="lazy" width="72" height="72">' if logo else f'<span class="p-mono" aria-hidden="true">{n[0]}</span>'
+        ext = ' target="_blank" rel="noopener"' if u != "#" else ""
+        cards += f'<a class="partner" href="{u}"{ext}>{pic}<span class="p-name">{n}</span></a>'
+    return f'''<section class="sec partners-sec" id="partenaires"><div class="wrap">
+<div class="sec-head"><h2>{title}</h2></div>
+<div class="partners">{cards}</div></div></section>'''
+
 def img(name, alt, cls="", eager=False):
     load = 'eager" fetchpriority="high' if eager else "lazy"
     return f'<img src="images/{name}.jpg" alt="{html.escape(alt)}" class="{cls}" loading="{load}" decoding="async">'
@@ -225,7 +242,8 @@ PAGES["index.html"] = ("Nette Guinée : communication, audiovisuel et événemen
 </section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><h2>Actualités</h2><a href="actualites.html">Toutes les actualités</a></div>
-<div class="grid3">{article_cards()}</div></div></section>''')
+<div class="grid3">{article_cards()}</div></div></section>
+{partners_block()}''')
 
 PAGES["a-propos.html"] = ("À propos", "Découvrez Nette Guinée, agence guinéenne de communication, d'audiovisuel et d'événementiel basée à Conakry.",
  head_block("À propos de Nette Guinée", "Une agence guinéenne qui réunit communication, image, événements et médias pour faire rayonner les marques, les institutions et les artistes.", "10-equipe") + f'''
@@ -233,7 +251,8 @@ PAGES["a-propos.html"] = ("À propos", "Découvrez Nette Guinée, agence guinée
 <div><h2>Notre mission</h2><p>Nette Guinée accompagne ses clients de l'idée à la diffusion. Nous concevons les messages, produisons les images, organisons les événements et achetons les espaces publicitaires qui permettent de toucher le bon public, partout en Guinée.</p><p>Notre force est de réunir six métiers dans une même équipe : un seul interlocuteur, un seul calendrier et une image cohérente sur tous les supports.</p></div>
 <div><h2>Nos valeurs</h2><ul class="checks"><li>Créativité au service des résultats</li><li>Fiabilité et respect des délais</li><li>Fierté de la culture guinéenne</li><li>Transparence avec nos clients et partenaires</li></ul></div>
 </div></section>
-<section class="sec sec-tint"><div class="wrap two-col img-col"><div class="card-img tall">{img("11-studio-radio-tv", "Studio radio et télévision")}</div><div><h2>Des moyens de production</h2><p>Matériel de tournage, de son et de lumière, studio de montage et réseau de médias partenaires : nous maîtrisons chaque étape de la production.</p><a class="btn btn-blue" href="contact.html#devis">Travailler avec nous</a></div></div></section>''', "10-equipe", None, "website", "À propos")
+<section class="sec sec-tint"><div class="wrap two-col img-col"><div class="card-img tall">{img("11-studio-radio-tv", "Studio radio et télévision")}</div><div><h2>Des moyens de production</h2><p>Matériel de tournage, de son et de lumière, studio de montage et réseau de médias partenaires : nous maîtrisons chaque étape de la production.</p><a class="btn btn-blue" href="contact.html#devis">Travailler avec nous</a></div></div></section>
+''' + partners_block("Ils nous font confiance") + '''''', "10-equipe", None, "website", "À propos")
 
 svc_body = head_block("Nos services", "Six métiers complémentaires pour concevoir, produire et diffuser votre communication.")
 for i, (k, t, im, d, items) in enumerate(SERVICES):

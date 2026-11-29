@@ -206,3 +206,13 @@ p{margin:0 0 1em}
  .big-contact{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* partenaires */
+.partners-sec{border-top:1px solid var(--line)}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.partner{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.partner:hover{border-color:var(--blue);transform:translateY(-2px);color:var(--ink)}
+.partner img{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.p-mono{width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font:400 34px "Archivo Black",sans-serif}
+.p-name{font-family:"Archivo Black",sans-serif;font-size:22px;letter-spacing:-.01em}
+@media (max-width:960px){.partners{grid-template-columns:1fr}}

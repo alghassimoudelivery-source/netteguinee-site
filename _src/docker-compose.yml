@@ -32,7 +32,10 @@ services:
         10-equipe hf_20261129_185458_2247274e-51c0-4ab9-bd90-7ccdbb1cc0fb
         11-studio-radio-tv hf_20261129_185418_4f2f4681-7d12-4ae6-a98d-b8d53b01c3ff
         L
-        ls -la /w /w/images
+        mkdir -p /w/images/partenaires
+        curl -sSfL -o /w/images/partenaires/confordev.png https://confordev.com/wp-content/uploads/2026/09/cropped-confordev-favicon-512.png || curl -sSfL -o /w/images/partenaires/confordev.png https://confordev.com/wp-content/uploads/2026/09/cropped-confordev-favicon-512-192x192.png || echo "ECHEC logo confordev"
+        curl -sSfL -o /w/images/partenaires/broadlio.png https://broadlio.com/img/logo-broadlio-512.png || echo "ECHEC logo broadlio"
+        ls -la /w /w/images /w/images/partenaires
   web:
     image: nginx:1.27-alpine
     restart: unless-stopped
