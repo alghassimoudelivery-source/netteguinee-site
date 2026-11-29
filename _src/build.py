@@ -47,7 +47,7 @@ NAV = [
 SERVICES = [
  ("communication", "Communication", "01-service-communication", "Stratégie, identité visuelle, relations presse et supports imprimés.",
   ["Stratégie de communication et plan média", "Identité visuelle, charte graphique et logo", "Relations presse et communiqués", "Supports imprimés : affiches, flyers, kakémonos"]),
- ("audiovisuel", "Audiovisuel", "02-service-audiovisuel-tournage", "Spots TV et radio, films institutionnels, captation et montage.",
+ ("audiovisuel", "Audiovisuel", "photos/cadreur-evenement", "Spots TV et radio, films institutionnels, captation et montage.",
   ["Spots publicitaires TV et radio", "Films institutionnels et documentaires", "Captation multicaméra d'événements", "Montage, étalonnage et motion design"]),
  ("marketing", "Marketing", "03-service-marketing", "Campagnes digitales, réseaux sociaux et activations terrain.",
   ["Gestion des réseaux sociaux", "Campagnes publicitaires en ligne", "Activations et animations terrain", "Études et suivi des résultats"]),
@@ -60,11 +60,11 @@ SERVICES = [
 ]
 
 WORKS = [
- ("Audiovisuel", "Tournage d'un spot TV", "02-service-audiovisuel-tournage"),
+ ("Audiovisuel", "Tournage d'un spot TV", "photos/cadreur-evenement"),
  ("Événementiel", "Lancement de produit", "07-realisation-lancement-produit"),
  ("Spectacle", "Concert live", "06-service-spectacles-live"),
  ("Événementiel", "Gala d'entreprise", "04-service-evenementiel-gala"),
- ("Audiovisuel", "Post-production vidéo", "08-realisation-montage-video"),
+ ("Audiovisuel", "Post-production vidéo", "photos/operateur"),
  ("Spectacle", "Festival culturel", "09-realisation-festival"),
 ]
 
@@ -77,7 +77,7 @@ EVENTS = [
 ARTICLES = [
  ("gala-des-entrepreneurs-retour-en-images", "Retour en images sur le gala des entrepreneurs", "Événement", "2026-11-24", "24 novembre 2026", "04-service-evenementiel-gala",
   "Retour sur une soirée de gala organisée par Nette Guinée : scénographie, son et lumière, captation vidéo."),
- ("coulisses-tournage-spot-tv", "Les coulisses du tournage d'un spot TV", "Audiovisuel", "2026-11-15", "15 novembre 2026", "02-service-audiovisuel-tournage",
+ ("coulisses-tournage-spot-tv", "Les coulisses du tournage d'un spot TV", "Audiovisuel", "2026-11-15", "15 novembre 2026", "photos/cadreur-evenement",
   "De l'écriture au montage, découvrez les étapes de production d'un spot publicitaire en Guinée."),
  ("annoncer-sur-les-ecrans-urbains", "Cinq raisons d'annoncer sur les écrans urbains", "Conseil", "2026-11-02", "2 novembre 2026", "05-service-regie-publicitaire",
   "Visibilité, ciblage, souplesse : pourquoi l'affichage digital est un atout pour les annonceurs à Conakry."),
@@ -102,9 +102,13 @@ def partners_block(title="Nos partenaires"):
 <div class="sec-head"><h2>{title}</h2></div>
 <div class="partners">{cards}</div></div></section>'''
 
+def src(name):
+    # photos réelles du client dans photos/, visuels Higgsfield dans images/
+    return f"{name}.jpg" if name.startswith("photos/") else f"images/{name}.jpg"
+
 def img(name, alt, cls="", eager=False):
     load = 'eager" fetchpriority="high' if eager else "lazy"
-    return f'<img src="images/{name}.jpg" alt="{html.escape(alt)}" class="{cls}" loading="{load}" decoding="async">'
+    return f'<img src="{src(name)}" alt="{html.escape(alt)}" class="{cls}" loading="{load}" decoding="async">'
 
 def social_links(cls):
     return "".join(f'<a class="{cls}" href="{u}" aria-label="{n}" target="_blank" rel="noopener" data-social="{k}">{icon(k)}</a>' for k, n, u in SOCIAL)
@@ -146,11 +150,11 @@ def page(fname, title, desc, body, og_image="00-accueil-scene-concert", extra_ld
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}/images/{og_image}.jpg">
+<meta property="og:image" content="{SITE_URL}/{src(og_image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(full_title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="{SITE_URL}/images/{og_image}.jpg">
+<meta name="twitter:image" content="{SITE_URL}/{src(og_image)}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="assets/logo/logo3-icone-petit.svg">
 <link rel="apple-touch-icon" href="assets/logo/logo3-icone-app-180px.png">
@@ -248,13 +252,15 @@ PAGES["index.html"] = ("Nette Guinée : communication, audiovisuel et événemen
 {partners_block()}''')
 
 PAGES["a-propos.html"] = ("À propos", "Découvrez Nette Guinée, agence guinéenne de communication, d'audiovisuel et d'événementiel basée à Conakry.",
- head_block("À propos de Nette Guinée", "Une agence guinéenne qui réunit communication, image, événements et médias pour faire rayonner les marques, les institutions et les artistes.", "10-equipe") + f'''
+ head_block("À propos de Nette Guinée", "Une agence guinéenne qui réunit communication, image, événements et médias pour faire rayonner les marques, les institutions et les artistes.", "photos/equipe-regie") + f'''
 <section class="sec"><div class="wrap two-col">
 <div><h2>Notre mission</h2><p>Nette Guinée accompagne ses clients de l'idée à la diffusion. Nous concevons les messages, produisons les images, organisons les événements et achetons les espaces publicitaires qui permettent de toucher le bon public, partout en Guinée.</p><p>Notre force est de réunir six métiers dans une même équipe : un seul interlocuteur, un seul calendrier et une image cohérente sur tous les supports.</p></div>
 <div><h2>Nos valeurs</h2><ul class="checks"><li>Créativité au service des résultats</li><li>Fiabilité et respect des délais</li><li>Fierté de la culture guinéenne</li><li>Transparence avec nos clients et partenaires</li></ul></div>
 </div></section>
-<section class="sec sec-tint"><div class="wrap two-col img-col"><div class="card-img tall">{img("11-studio-radio-tv", "Studio radio et télévision")}</div><div><h2>Des moyens de production</h2><p>Matériel de tournage, de son et de lumière, studio de montage et réseau de médias partenaires : nous maîtrisons chaque étape de la production.</p><a class="btn btn-blue" href="contact.html#devis">Travailler avec nous</a></div></div></section>
-''' + partners_block("Ils nous font confiance") + '''''', "10-equipe", None, "website", "À propos")
+<section class="sec sec-tint"><div class="wrap two-col img-col"><div class="card-img tall">{img("photos/cadreur-drapeaux", "Cadreur de Nette Guinée filmant une cérémonie officielle")}</div><div><h2>Des moyens de production</h2><p>Matériel de tournage, de son et de lumière, studio de montage et réseau de médias partenaires : nous maîtrisons chaque étape de la production.</p><a class="btn btn-blue" href="contact.html#devis">Travailler avec nous</a></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>Notre équipe en action</h2></div>
+<div class="gallery">{img("photos/cadreur-evenement", "Cadreur de Nette Guinée lors d'un événement")}{img("photos/cadreur-drapeaux", "Captation vidéo d'une cérémonie officielle")}{img("photos/equipe-regie", "Équipe de Nette Guinée en régie")}{img("photos/operateur", "Opérateur de Nette Guinée en régie")}</div></div></section>
+''' + partners_block("Ils nous font confiance") + '''''', "photos/equipe-regie", None, "website", "À propos")
 
 svc_body = head_block("Nos services", "Six métiers complémentaires pour concevoir, produire et diffuser votre communication.")
 for i, (k, t, im, d, items) in enumerate(SERVICES):
@@ -263,7 +269,7 @@ for i, (k, t, im, d, items) in enumerate(SERVICES):
 <div><h2>{t}</h2><p>{d}</p><ul class="checks">{"".join(f"<li>{x}</li>" for x in items)}</ul><a class="btn btn-red" href="contact.html?service={k}#devis">Demander un devis</a></div>
 </div></section>'''
 PAGES["services.html"] = ("Nos services", "Communication, audiovisuel, marketing, événementiel, régie publicitaire et diffusion de spectacles : les services de Nette Guinée.",
- svc_body, "02-service-audiovisuel-tournage", {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Service", "name": s[1], "description": s[3], "provider": {"@type": "Organization", "name": "Nette Guinée"}}} for i, s in enumerate(SERVICES)]}, "website", "Services")
+ svc_body, "photos/cadreur-evenement", {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Service", "name": s[1], "description": s[3], "provider": {"@type": "Organization", "name": "Nette Guinée"}}} for i, s in enumerate(SERVICES)]}, "website", "Services")
 
 PAGES["realisations.html"] = ("Réalisations", "Spots, événements, concerts et campagnes réalisés par Nette Guinée.",
  head_block("Nos réalisations", "Une sélection de projets en audiovisuel, événementiel et spectacles.") + f'''
@@ -327,7 +333,7 @@ for s, t, c, iso, dt, im, ex in ARTICLES:
 <aside class="related"><h2>À lire aussi</h2><ul>{"".join(f'<li><a href="article-{o[0]}.html">{o[1]}</a></li>' for o in others)}</ul></aside>
 </div></article>'''
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": t, "description": ex, "datePublished": iso,
-          "image": f"{SITE_URL}/images/{im}.jpg", "author": {"@type": "Organization", "name": "Nette Guinée"},
+          "image": f"{SITE_URL}/{src(im)}", "author": {"@type": "Organization", "name": "Nette Guinée"},
           "publisher": {"@type": "Organization", "name": "Nette Guinée", "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo/logo3-icone-app-192px.png"}},
           "mainEntityOfPage": url}
     PAGES[f"article-{s}.html"] = (t, ex, body, im, ld, "article", None)
@@ -377,7 +383,7 @@ for fname, spec in PAGES.items():
     with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
         f.write(page(fname, title, desc, body, og, ld, typ, crumb))
 
-for d in ("assets",):
+for d in ("assets", "photos"):
     if os.path.exists(os.path.join(OUT, d)):
         shutil.rmtree(os.path.join(OUT, d))
     shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
