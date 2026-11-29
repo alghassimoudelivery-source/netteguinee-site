@@ -222,3 +222,11 @@ p{margin:0 0 1em}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.founder-img img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-bottom:6px solid var(--red)}
+.founder-txt .kicker{font:400 14px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:0 0 14px}
+.founder-txt blockquote{margin:0 0 24px;font-size:24px;line-height:1.5;color:var(--ink);border-left:6px solid var(--blue);padding-left:24px}
+.founder-name strong{display:block;font-family:"Archivo Black",sans-serif;font-size:20px}
+.founder-name span{color:var(--blue);font-weight:600}
+@media (max-width:960px){.founder{grid-template-columns:1fr;gap:28px}.founder-img{max-width:420px}.founder-txt blockquote{font-size:19px;padding-left:16px}}

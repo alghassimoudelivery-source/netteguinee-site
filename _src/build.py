@@ -257,6 +257,12 @@ PAGES["a-propos.html"] = ("À propos", "Découvrez Nette Guinée, agence guinée
 <div><h2>Notre mission</h2><p>Nette Guinée accompagne ses clients de l'idée à la diffusion. Nous concevons les messages, produisons les images, organisons les événements et achetons les espaces publicitaires qui permettent de toucher le bon public, partout en Guinée.</p><p>Notre force est de réunir six métiers dans une même équipe : un seul interlocuteur, un seul calendrier et une image cohérente sur tous les supports.</p></div>
 <div><h2>Nos valeurs</h2><ul class="checks"><li>Créativité au service des résultats</li><li>Fiabilité et respect des délais</li><li>Fierté de la culture guinéenne</li><li>Transparence avec nos clients et partenaires</li></ul></div>
 </div></section>
+<section class="sec founder-sec" id="fondateur"><div class="wrap founder">
+<div class="founder-img">{img("photos/pdg-fondateur", "Le PDG fondateur de Nette Guinée")}</div>
+<div class="founder-txt"><p class="kicker">Le mot du fondateur</p>
+<blockquote>« Nous avons créé Nette Guinée avec une conviction : les entreprises, les institutions et les artistes guinéens méritent une communication à la hauteur de leurs ambitions. Chaque projet que nous menons porte cette exigence, de la première idée jusqu'à la diffusion. »</blockquote>
+<p class="founder-name"><strong>PDG fondateur</strong><span>Nette Guinée</span></p></div>
+</div></section>
 <section class="sec sec-tint"><div class="wrap two-col img-col"><div class="card-img tall">{img("photos/regie-video", "Réalisatrice de Nette Guinée au mélangeur vidéo en régie")}</div><div><h2>Des moyens de production</h2><p>Matériel de tournage, de son et de lumière, studio de montage et réseau de médias partenaires : nous maîtrisons chaque étape de la production.</p><a class="btn btn-blue" href="contact.html#devis">Travailler avec nous</a></div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><h2>Notre équipe en action</h2></div>
 <div class="gallery">{img("photos/cadreur-evenement", "Cadreur de Nette Guinée lors d'un événement")}{img("photos/cadreur-drapeaux", "Captation vidéo d'une cérémonie officielle")}{img("photos/equipe-regie", "Équipe de Nette Guinée en régie")}{img("photos/operateur", "Opérateur de Nette Guinée en régie")}{img("photos/regie-video", "Mélangeur vidéo en régie de direct")}{img("photos/operateurs-studio", "Opérateurs de Nette Guinée en studio")}</div></div></section>
