@@ -1,0 +1,47 @@
+services:
+  fetch:
+    image: alpine:3.20
+    restart: "no"
+    volumes:
+      - site:/w
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mkdir -p /w/images
+        find /w -mindepth 1 -maxdepth 1 ! -name images -exec rm -rf {} +
+        apk add --no-cache git curl imagemagick imagemagick-jpeg >/dev/null
+        git clone --depth 1 https://github.com/alghassimoudelivery-source/netteguinee-site.git /tmp/src
+        rm -rf /tmp/src/.git /tmp/src/_src /tmp/src/README.md
+        cp -r /tmp/src/. /w/
+        B=https://d8j0ntlcm91z4.cloudfront.net/user_3MULw0vvw02zrkiL4ttzE7UuuiR
+        while read n f; do
+          [ -s /w/images/$$n.jpg ] && continue
+          curl -sSfL -o /tmp/$$n.png "$$B/$$f.png" && magick /tmp/$$n.png -resize '1600x1600>' -strip -quality 80 /w/images/$$n.jpg && echo "ok $$n" || echo "ECHEC $$n"
+        done <<'L'
+        00-accueil-scene-concert hf_20261129_185500_60ee03f5-0367-4ea1-a36f-486a13ad48ef
+        01-service-communication hf_20261129_185417_fa543e5e-613e-48ef-8d74-ac9f93d18494
+        02-service-audiovisuel-tournage hf_20261129_185458_859bfae6-1ed6-4e98-822e-7ccacf0513af
+        03-service-marketing hf_20261129_185418_0b5cbc55-fc39-45f7-bbda-7033a86cf646
+        04-service-evenementiel-gala hf_20261129_185418_0a6c3fee-c819-4b5c-a9eb-e711cdfe3299
+        05-service-regie-publicitaire hf_20261129_185419_eb7cda47-5222-4265-ab59-9dce287afa2b
+        06-service-spectacles-live hf_20261129_185457_d5fb314b-abc4-473c-ab1f-c649c438c447
+        07-realisation-lancement-produit hf_20261129_185418_c8fa3595-da38-46f7-b42f-3c6638332b5f
+        08-realisation-montage-video hf_20261129_185418_26fdd46f-12af-4316-842f-dc5d27548541
+        09-realisation-festival hf_20261129_185419_5aef677b-8456-47b9-ac48-ba1cba498a5d
+        10-equipe hf_20261129_185458_2247274e-51c0-4ab9-bd90-7ccdbb1cc0fb
+        11-studio-radio-tv hf_20261129_185418_4f2f4681-7d12-4ae6-a98d-b8d53b01c3ff
+        L
+        ls -la /w /w/images
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8135:80"
+    volumes:
+      - site:/usr/share/nginx/html:ro
+volumes:
+  site: {}
