@@ -1,0 +1,20 @@
+{
+ "name": "Nette Guinée",
+ "short_name": "Nette Guinée",
+ "icons": [
+  {
+   "src": "assets/logo/logo3-icone-app-192px.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/logo/logo3-icone-app.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ],
+ "theme_color": "#0A5BB5",
+ "background_color": "#ffffff",
+ "display": "standalone",
+ "start_url": "/"
+}

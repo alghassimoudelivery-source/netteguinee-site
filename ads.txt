@@ -1,0 +1,3 @@
+# Fichier ads.txt de Nette Guinée
+# EMPLACEMENT : ajouter ici la ligne fournie par Google AdSense, par exemple :
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
