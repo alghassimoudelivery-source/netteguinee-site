@@ -83,19 +83,21 @@ ARTICLES = [
   "Visibilité, ciblage, souplesse : pourquoi l'affichage digital est un atout pour les annonceurs à Conakry."),
 ]
 
-# Partenaires : (nom, site, fichier logo dans images/partenaires/ ou None)
+# Partenaires : (nom, site, chemin du logo ou None)
 PARTNERS = [
-    ("ConforDev", "https://confordev.com", "confordev.png"),
-    ("Broadlio", "https://broadlio.com", "broadlio.png"),
+    ("ConforDev", "https://confordev.com", "images/partenaires/confordev.png"),
+    ("Broadlio", "https://broadlio.com", "images/partenaires/broadlio.png"),
+    ("West Africa TV", "#", "assets/partenaires/west-africa-tv.jpg"),  # lien à fournir
+    ("Africasport TV", "#", "assets/partenaires/africasport-tv.jpg"),  # lien à fournir
     ("Irigo", "#", None),  # logo et lien à fournir
 ]
 
 def partners_block(title="Nos partenaires"):
     cards = ""
     for n, u, logo in PARTNERS:
-        pic = f'<img src="images/partenaires/{logo}" alt="Logo {n}" loading="lazy" width="72" height="72">' if logo else f'<span class="p-mono" aria-hidden="true">{n[0]}</span>'
+        pic = f'<img src="{logo}" alt="Logo {n}" loading="lazy">' if logo else f'<span class="p-mono" aria-hidden="true">{n}</span>'
         ext = ' target="_blank" rel="noopener"' if u != "#" else ""
-        cards += f'<a class="partner" href="{u}"{ext}>{pic}<span class="p-name">{n}</span></a>'
+        cards += f'<a class="partner" href="{u}"{ext}><span class="p-logo">{pic}</span><span class="p-name">{n}</span></a>'
     return f'''<section class="sec partners-sec" id="partenaires"><div class="wrap">
 <div class="sec-head"><h2>{title}</h2></div>
 <div class="partners">{cards}</div></div></section>'''
